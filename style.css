@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  background: #8fbcbc;
+  font-family: sans-serif;
+}
+
+/* ヘッダー */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.back {
+  width: 40px;
+  height: 40px;
+  background: #e5e5e5;
+  border-radius: 10px;
+}
+
+/* メイン */
+.container {
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 10px 20px 40px;
+}
+
+/* タイトル */
+h2 {
+  text-align: center;
+  margin: 10px 0 20px;
+}
+
+/* 画面切替 */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+}
+
+/* ラベル */
+label {
+  display: block;
+  font-size: 13px;
+  margin-top: 14px;
+}
+
+/* 入力 */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: none;
+  border-radius: 5px;
+  background: #e5e5e5;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* textarea */
+textarea {
+  height: 80px;
+  resize: none;
+}
+
+/* ボタン */
+button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px;
+  background: #2e7d7d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+/* 確認画面 */
+.confirm-item {
+  background: #e5e5e5;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+/* 右下ボタン */
+.fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 55px;
+  height: 55px;
+  background: #2ecc71;
+  color: white;
+  font-weight: bold;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.error {
+  border: 2px solid #ff3b30 !important;
+  background: #ffe5e5 !important;
+}

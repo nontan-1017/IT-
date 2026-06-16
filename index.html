@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="stylesheet" href="style.css">
+        <title>登録フォーム</title>
+    </head>
+
+        <body>
+
+                    <div class="header">
+                    <div class="back"></div>
+                    </div>
+
+                    <div class="container">
+
+                    <!-- 入力画面 -->
+                    <div id="formScreen" class="screen active">
+                        <h2>登録情報</h2>
+
+                        <label>所属する商店街</label>
+                        <input id="shotengai">
+
+                        <label>店舗名</label>
+                        <input id="name">
+
+                        <label>店舗代表者名</label>
+                        <input id="owner">
+
+                        <label>店舗代表者名（ふりがな）</label>
+                        <input id="ownerKana">
+
+                        <label>郵便番号</label>
+                        <input id="zip" inputmode="numeric">
+
+                        <label>住所</label>
+                        <input id="address">
+
+                        <label>店舗番号</label>
+                        <input id="tel" type="tel">
+
+                        <label>メールアドレス</label>
+                        <input id="email" type="email">
+
+                        <label>ハッシュタグ</label>
+                        <textarea id="tag" placeholder="#カフェ #渋谷"></textarea>
+
+                        <label>営業日</label>
+                        <input id="open">
+
+                        <label>定休日</label>
+                        <input id="close">
+
+                        <label>ジャンル</label>
+                        <select id="genre">
+                        <option value="">選択してください</option>
+                        <option>飲食</option>
+                        <option>カフェ</option>
+                        <option>居酒屋</option>
+                        <option>アパレル</option>
+                        <option>美容</option>
+                        <option>サービス</option>
+                        <option>その他</option>
+                        </select>
+
+                        <button onclick="goConfirm()">次へ</button>
+                    </div>
+
+                    <!-- 確認画面 -->
+                    <div id="confirmScreen" class="screen">
+                        <h2>確認画面</h2>
+
+                        <div class="confirm-item" id="c_all"></div>
+
+                        <button onclick="back()">戻る</button>
+                        <button onclick="submitForm()">登録する</button>
+                    </div>
+
+                    </div>
+
+                    <div class="fab">F</div>
+
+            <script>
+                function goConfirm() {
+
+                const requiredFields = [
+                    { id: "shotengai", label: "所属する商店街" },
+                    { id: "name", label: "店舗名" },
+                    { id: "owner", label: "店舗代表者名" },
+                    { id: "ownerKana", label: "ふりがな" },
+                    { id: "zip", label: "郵便番号" },
+                    { id: "address", label: "住所" },
+                    { id: "tel", label: "店舗番号" },
+                    { id: "email", label: "メールアドレス" },
+                    { id: "tag", label: "ハッシュタグ" },
+                    { id: "open", label: "営業日" },
+                    { id: "genre", label: "ジャンル" }
+                ];
+
+                // 任意項目（チェックしない）
+                const optionalFields = [
+                    { id: "close", label: "定休日" }
+                ];
+
+                let isValid = true;
+
+                // エラー初期化
+                [...requiredFields, ...optionalFields].forEach(f => {
+                    document.getElementById(f.id).classList.remove("error");
+                });
+
+                let html = "";
+
+                // 必須チェック
+                requiredFields.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    const value = el.value.trim();
+
+                    if (!value) {
+                    el.classList.add("error");
+                    isValid = false;
+                    }
+
+                    html += `<p><strong>${f.label}：</strong>${value || "未入力"}</p>`;
+                });
+
+                // 任意項目（チェックしない）
+                optionalFields.forEach(f => {
+                    const value = document.getElementById(f.id).value.trim();
+                    html += `<p><strong>${f.label}：</strong>${value || "未入力"}</p>`;
+                });
+
+                if (!isValid) {
+                    alert("未入力の必須項目があります");
+                    return;
+                }
+
+                document.getElementById("c_all").innerHTML = html;
+
+                document.getElementById("formScreen").classList.remove("active");
+                document.getElementById("confirmScreen").classList.add("active");
+                }
+
+                function back() {
+                document.getElementById("confirmScreen").classList.remove("active");
+                document.getElementById("formScreen").classList.add("active");
+                }
+
+                function submitForm() {
+                alert("登録完了！");
+                }
+        </script>       
+</body>
+</html>
